@@ -22,8 +22,8 @@
     "url": null
   },
   {
-    "slug": "claude-usage-crab",
-    "title": "Claude Usage Crab",
+    "slug": "claude-usage-astro",
+    "title": "Claude Usage Astro",
     "line": "What your subagents are doing, live, in a pixel room.",
     "tag": "VS CODE · MARKETPLACE",
     "desc": "백그라운드 서브에이전트가 블랙박스라서 만들었습니다. Claude Code 가 협조하지 않으니 디스크와 네트워크에 흐르는 것만 읽습니다. 훅 없음, 빌드 없음.",
@@ -34,9 +34,9 @@
     "flagship": true,
     "marketplace": "saegim.claude-usage-crab",
     "stats": {
-      "installs": 687,
+      "installs": 770,
       "rating": 5.0,
-      "asOf": "2026-11-25"
+      "asOf": "2026-12-17"
     }
   },
   {

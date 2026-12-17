@@ -19,7 +19,7 @@ const PROFILE = { name: 'Hwiwoong Kim', handle: '@gnldnd11', role: 'AI Engineer 
 const ROWS = [
   { h: 180, tiles: [{ id: 'intro', span: 4 }, { id: 'stats', span: 2 }] },
   { heading: 'Featured · AI systems' },
-  { h: 296, tiles: [{ id: 'claude-usage-crab', span: 3 }, { id: 'iop-as', span: 3 }] },
+  { h: 296, tiles: [{ id: 'claude-usage-astro', span: 3 }, { id: 'iop-as', span: 3 }] },
   { h: 318, tiles: [{ id: 'saegim-ai', span: 2 }, { id: 'saegim-works', span: 2 }, { id: 'saegim-eval', span: 2 }] },
   { heading: 'More projects' },
   { h: 318, tiles: [{ id: 'noon', span: 2 }, { id: 'noon-desktop', span: 2 }, { id: 'amajda-yak', span: 2 }] },
@@ -45,7 +45,7 @@ const MOTION = {
   cms: { kind: 'kenburns' },
   'the-ggi': { kind: 'kenburns' },
   nararun: { kind: 'kenburns' },
-  'claude-usage-crab': { kind: 'kenburns' },
+  'claude-usage-astro': { kind: 'kenburns' },
 };
 const THUMB_SRC = { w: 520, h: 380 };
 

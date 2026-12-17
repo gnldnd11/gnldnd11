@@ -18,7 +18,7 @@ SIZE = {2: (520, 380), 3: (804, 380), 4: (1088, 380)}
 # 원본 경로는 0to1 public 기준. "repo:" 로 시작하면 이 저장소 기준(scripts/captures 의 직접 찍은 화면)
 THUMBS = {  # iop-as, amajda-yak, saegim-works, nextcal 은 scripts/art.py 가 그린다
     "noon": ("projects/noon-watch.png", 2, None, "contain"),
-    "claude-usage-crab": ("uploads/claude-usage-agents-room.png", 3, (64, 362, 620, 624), "cover"),
+    "claude-usage-astro": ("repo:scripts/captures/claude-usage-astro.png", 3, None, "cover"),  # 확장 아이콘과 같은 우주유영 클로드. 별 배경에 기울여 오른쪽에 둔다(왼쪽 위는 리본 자리)
     "harbormaster": ("uploads/harbormaster-panel.png", 2, (0, 0, 518, 378), "cover"),
     "saegim-eval": ("img/shots/eval.png", 2, (200, 20, 1380, 881), "cover"),
     "geoubom": ("projects/geoubom-mcp.png", 2, (0, 90, 618, 541), "cover"),
