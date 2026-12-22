@@ -16,7 +16,7 @@ SIZE = {2: (520, 380), 3: (804, 380), 4: (1088, 380)}
 
 # slug: (원본, 칸 수, 자를 상자 또는 None, 맞춤 방식)
 # 원본 경로는 0to1 public 기준. "repo:" 로 시작하면 이 저장소 기준(scripts/captures 의 직접 찍은 화면)
-THUMBS = {  # iop-as, amajda-yak, saegim-works, nextcal 은 scripts/art.py 가 그린다
+THUMBS = {  # iop-as, saegim-works, nextcal, haetae 는 scripts/art/ 의 HTML 을 그대로 넣는다
     "noon": ("projects/noon-watch.png", 2, None, "contain"),
     "claude-usage-astro": ("repo:scripts/captures/claude-usage-astro.png", 3, None, "cover"),  # 확장 아이콘과 같은 우주유영 클로드. 별 배경에 기울여 오른쪽에 둔다(왼쪽 위는 리본 자리)
     "harbormaster": ("uploads/harbormaster-panel.png", 2, (0, 0, 518, 378), "cover"),
@@ -32,8 +32,10 @@ THUMBS = {  # iop-as, amajda-yak, saegim-works, nextcal 은 scripts/art.py 가 �
     "txtfy": ("uploads/txtfy-assembled.png", 2, None, "contain"),
     "transparentfy": ("uploads/transparentfy-hero.png", 3, (0, 0, 1400, 662), "cover"),
     # 아래 둘은 0to1 옆 프로젝트 폴더의 자료다
-    "the-ggi": ("../../the-ggi/docs/look/screenshots/20260830/01. 성역 바닥텍스쳐.png", 3, (1000, 400, 3840, 1742), "cover"),
+    "the-ggi": ("../../the-ggi/docs/mockups/side-view/shots/final-extra/12-arrive-02s.png", 2, (300, 40, 1040, 580), "cover"),  # 옆 화면, 도끼의 성역
     "room-planner": ("../../room-planner/docs/mockup-main.png", 2, (330, 190, 900, 607), "cover"),
+    # 아맞다약 작업 사본(~/dev/yak-wt/main)의 시안. 잠금화면 라이브 액티비티 「지금」
+    "amajda-yak": ("../../../../yak-wt/main/screens/E_LockLA.png", 2, (452, 432, 808, 692), "cover"),
 }
 
 

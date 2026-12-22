@@ -4,7 +4,7 @@
 // node scripts/bento.mjs             → assets/bento/*.svg, README.md
 // node scripts/bento.mjs --preview   → 저장소 루트에 _preview.html(라이트·다크 나란히, 커밋하지 않음)도 쓴다
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,18 +16,17 @@ const PY = process.env.PYTHON || 'python';
 const PROFILE = { name: 'Hwiwoong Kim', handle: '@gnldnd11', role: 'AI Engineer · LLM apps, RAG, agents and evals' };
 
 // 한 줄 = 6칸. span 은 칸 수, h 는 그 줄 높이(px). 썸네일은 scripts/thumbs.py 가 칸 수에 맞춰 자른다.
+// 타일은 대표작만. { more } 는 나머지를 적은 순서대로 링크 한 줄로 쓴다. 어디에도 없는 프로젝트가 있으면 멈춘다
 const ROWS = [
   { h: 180, tiles: [{ id: 'intro', span: 4 }, { id: 'stats', span: 2 }] },
-  { heading: 'Featured · AI systems' },
-  { h: 296, tiles: [{ id: 'claude-usage-astro', span: 3 }, { id: 'iop-as', span: 3 }] },
-  { h: 318, tiles: [{ id: 'saegim-ai', span: 2 }, { id: 'saegim-works', span: 2 }, { id: 'saegim-eval', span: 2 }] },
-  { heading: 'More projects' },
-  { h: 318, tiles: [{ id: 'noon', span: 2 }, { id: 'noon-desktop', span: 2 }, { id: 'amajda-yak', span: 2 }] },
-  { h: 296, tiles: [{ id: '0to1', span: 4 }, { id: 'nextcal', span: 2 }] },
-  { h: 296, tiles: [{ id: 'cms', span: 3 }, { id: 'the-ggi', span: 3 }] },
-  { h: 318, tiles: [{ id: 'harbormaster', span: 2 }, { id: 'room-planner', span: 2 }, { id: 'ur-bmt', span: 2 }] },
-  { h: 296, tiles: [{ id: 'transparentfy', span: 3 }, { id: 'nararun', span: 3 }] },
-  { h: 318, tiles: [{ id: 'txtfy', span: 2 }, { id: 'geoubom', span: 2 }, { id: 'power-scanner', span: 2 }] },
+  { heading: 'Featured' },
+  { h: 306, tiles: [{ id: 'claude-usage-astro', span: 3 }, { id: 'haetae', span: 3 }] },
+  { h: 336, tiles: [{ id: 'noon', span: 2 }, { id: 'amajda-yak', span: 2 }, { id: 'the-ggi', span: 2 }] },
+  {
+    more: 'More projects',
+    ids: ['iop-as', 'saegim-ai', 'saegim-works', 'saegim-eval', 'harbormaster', 'noon-desktop', '0to1', 'nextcal',
+      'cms', 'room-planner', 'ur-bmt', 'transparentfy', 'nararun', 'txtfy', 'geoubom', 'power-scanner'],
+  },
 ];
 const THUMB_H = 190;
 
@@ -140,16 +139,20 @@ function fontCss() {
 
 // ── 타일 ─────────────────────────────────────────────────────
 function frame(c, inner, { pad = '0', gap = '0' } = {}) {
-  return `<div style="box-sizing:border-box;width:100%;height:100%;border-radius:18px;overflow:hidden;background:${c.bg};border:${c.border};padding:${pad};display:flex;flex-direction:column;gap:${gap};font-family:${esc(FAMILY)};color:${c.fg};word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased">${inner}</div>`;
+  return `<div style="position:relative;box-sizing:border-box;width:100%;height:100%;border-radius:18px;overflow:hidden;background:${c.bg};border:${c.border};padding:${pad};display:flex;flex-direction:column;gap:${gap};font-family:${esc(FAMILY)};color:${c.fg};word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased">${inner}</div>`;
 }
+
+// 소개 카드 오른쪽에 옅게 겹치는 해태 로고. 선 색은 currentColor 라 테마의 글자색을 따른다
+const LOGO = readFileSync(join(ROOT, 'scripts/haetae-logo.svg'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').trim();
 
 function introHtml(t) {
   const c = t.base;
   return frame(c, `
-<div style="font-size:13px;color:${c.sub}">${T(PROFILE.handle)}</div>
+<div style="position:absolute;right:-16px;top:-30px;width:230px;height:230px;opacity:0.12;color:${c.fg}">${LOGO}</div>
+<div style="position:relative;font-size:13px;color:${c.sub}">${T(PROFILE.handle)}</div>
 <div style="flex-grow:1"></div>
-<div style="font-size:44px;font-weight:700;letter-spacing:-0.02em;line-height:1.2">${T(PROFILE.name, 700)}</div>
-<div style="font-size:16px;color:${c.body}">${T(PROFILE.role)}</div>`, { pad: '24px 28px 24px', gap: '8px' });
+<div style="position:relative;font-size:44px;font-weight:700;letter-spacing:-0.02em;line-height:1.2">${T(PROFILE.name, 700)}</div>
+<div style="position:relative;font-size:16px;color:${c.body}">${T(PROFILE.role)}</div>`, { pad: '24px 28px 24px', gap: '8px' });
 }
 
 function statsHtml(t) {
@@ -203,7 +206,7 @@ function scopeCss(css, scope) {
 }
 
 /** 직접 그린 썸네일. 그 폭으로 그린 HTML 을 타일 폭에 맞춰 키우고 세로 가운데에 둔다 */
-function artHtml(slug, span, innerW, line) {
+function artHtml(slug, span, innerW, line, badge = '') {
   const src = readFileSync(join(ART_DIR, `${slug}.html`), 'utf8');
   const css = src.match(/<style>([\s\S]*?)<\/style>/)[1];
   const body = src.match(/<body>([\s\S]*?)<\/body>/)[1].replace(/<!--[\s\S]*?-->/g, '').replace(/<br>/g, '<br/>');
@@ -213,7 +216,7 @@ function artHtml(slug, span, innerW, line) {
   const s = innerW / aw;
   const top = (THUMB_H - THUMB_H * s) / 2;
   const scope = `art-${slug}`;
-  return `<div style="position:relative;width:100%;height:${THUMB_H}px;overflow:hidden;flex-shrink:0;border-bottom:1px solid ${line}"><style>${scopeCss(css, `.${scope}`)}</style><div class="${scope}" style="position:absolute;left:0;top:${top.toFixed(2)}px;width:${aw}px;height:${THUMB_H}px;transform:scale(${s.toFixed(4)});transform-origin:0 0;overflow:hidden">${body}</div></div>`;
+  return `<div style="position:relative;width:100%;height:${THUMB_H}px;overflow:hidden;flex-shrink:0;border-bottom:1px solid ${line}"><style>${scopeCss(css, `.${scope}`)}</style><div class="${scope}" style="position:absolute;left:0;top:${top.toFixed(2)}px;width:${aw}px;height:${THUMB_H}px;transform:scale(${s.toFixed(4)});transform-origin:0 0;overflow:hidden">${body}</div>${badge}</div>`;
 }
 
 /** 캡처 썸네일. MOTION 에 있으면 움직임을 붙인다 */
@@ -262,7 +265,7 @@ function projectHtml(t, p, span) {
   // 타일 안쪽 폭(바깥 여백 양쪽, 테두리 양쪽 뺌)
   const innerW = widthOf(span) - M * 2 - (p.flagship ? 4 : 2);
   return frame(box, `
-${existsSync(join(ART_DIR, `${p.slug}.html`)) ? artHtml(p.slug, span, innerW, c.line) : shotHtml(p, innerW, c.line, dim, flagshipBadge(p, t))}
+${existsSync(join(ART_DIR, `${p.slug}.html`)) ? artHtml(p.slug, span, innerW, c.line, flagshipBadge(p, t)) : shotHtml(p, innerW, c.line, dim, flagshipBadge(p, t))}
 <div style="padding:16px 20px 18px;display:flex;flex-direction:column;gap:7px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:${p.title.length > 18 ? 15 : p.title.length > 14 ? 17 : 19}px;font-weight:700;letter-spacing:-0.01em;line-height:1.3;white-space:nowrap">${T(p.title, 700)}</span><span style="font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid ${pill};color:${pill};white-space:nowrap">${T(p.status, 600)}</span></div>
 <div style="font-size:13.5px;line-height:1.6;color:${c.body}">${T(p.line)}</div>
@@ -282,9 +285,26 @@ mkdirSync(join(ROOT, OUT), { recursive: true });
 const readmeRows = [];
 const preview = { light: [], dark: [] };
 const used = new Set();
+const written = new Set();
 let bytes = 0;
 
 for (const row of ROWS) {
+  if (row.more) {
+    // 타일에 놓지 않은 나머지. README 에서는 제목과 링크 한 줄
+    const rest = row.ids.map((id) => {
+      if (!projects[id]) throw new Error(`projects.json 에 없는 slug: ${id}`);
+      if (used.has(id)) throw new Error(`타일과 More 에 두 번 놓은 프로젝트: ${id}`);
+      used.add(id);
+      return projects[id];
+    });
+    const md = rest.map((p) => (p.url ? `[${p.title}](${p.url})` : p.title)).join(' · ');
+    readmeRows.push({ heading: row.more }, { text: md });
+    for (const [name, color] of [['light', '#1f2328'], ['dark', '#e6edf3']]) {
+      preview[name].push(`<div style="font:600 20px sans-serif;color:${color};padding:20px 6px 10px;line-height:1.3">${esc(row.more)}</div>`);
+      preview[name].push(`<div style="font:14px/1.7 sans-serif;color:${color};padding:0 6px">${rest.map((p) => esc(p.title)).join(' · ')}</div>`);
+    }
+    continue;
+  }
   if (row.heading) {
     // 구획 제목. README 에서는 마크다운 제목(테마 글자색을 따른다)
     readmeRows.push({ heading: row.heading });
@@ -300,9 +320,9 @@ for (const row of ROWS) {
     const p = projects[tile.id];
     if (!p && tile.id !== 'intro' && tile.id !== 'stats') throw new Error(`projects.json 에 없는 slug: ${tile.id}`);
     used.add(tile.id);
-    const label = tile.id === 'intro' ? `${PROFILE.name} — ${PROFILE.role}`
+    const label = tile.id === 'intro' ? `${PROFILE.name}: ${PROFILE.role}`
       : tile.id === 'stats' ? `${Object.keys(projects).length} projects`
-      : `${p.title} (${p.status}) — ${p.line}`;
+      : `${p.title} (${p.status}): ${p.line}`;
     const pct = ((tile.span / 6) * 100).toFixed(2) + '%';
     for (const name of ['light', 'dark']) {
       glyphs = { 400: '', 600: '', 700: '' };
@@ -311,6 +331,7 @@ for (const row of ROWS) {
       const s = svg(w, row.h, html, label);
       bytes += Buffer.byteLength(s);
       writeFileSync(join(ROOT, OUT, `${tile.id}-${name}.svg`), s);
+      written.add(`${tile.id}-${name}.svg`);
       prev[name].push(`<img src="${OUT}/${tile.id}-${name}.svg" style="width:${pct}">`);
     }
     const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="${OUT}/${tile.id}-dark.svg" /><img src="${OUT}/${tile.id}-light.svg" width="${pct}" alt="${esc(label)}" /></picture>`;
@@ -324,6 +345,11 @@ rmSync(tmp, { recursive: true, force: true });
 
 const missing = Object.keys(projects).filter((s) => !used.has(s));
 if (missing.length) throw new Error(`ROWS 에 배치하지 않은 프로젝트: ${missing.join(', ')}`);
+
+// 타일에서 빠진 프로젝트의 지난 그림은 지운다(README 가 안 부르는 파일이 쌓이지 않게)
+for (const f of readdirSync(join(ROOT, OUT))) {
+  if (f.endsWith('.svg') && !written.has(f)) rmSync(join(ROOT, OUT, f));
+}
 
 const SNAKE = `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gnldnd11/gnldnd11/output/github-contribution-grid-snake-dark.svg" />
@@ -339,6 +365,9 @@ const flush = () => {
 for (const r of readmeRows) {
   if (typeof r === 'string') {
     run.push(r);
+  } else if (r.text) {
+    flush();
+    blocks.push(r.text);
   } else {
     flush();
     blocks.push(`### ${r.heading}`);
@@ -362,4 +391,4 @@ if (process.argv.includes('--preview')) {
 `);
 }
 
-console.log(`${OUT}/ ${used.size * 2} svg (${Math.round(bytes / 1024)} KB), README.md`);
+console.log(`${OUT}/ ${written.size} svg (${Math.round(bytes / 1024)} KB), README.md`);

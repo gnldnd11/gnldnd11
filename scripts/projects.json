@@ -40,6 +40,18 @@
     }
   },
   {
+    "slug": "haetae",
+    "title": "haetae",
+    "line": "Stops secrets, risky commands and made-up packages before the agent runs them.",
+    "tag": "CLAUDE CODE PLUGIN · OPEN SOURCE",
+    "desc": "AI 코딩 에이전트의 안전벨트. 비밀값·위험한 명령·지어낸 패키지를 실행 전에 막고, 세션을 열 때 쓰고 있는 의존성 버전의 알려진 취약점을 먼저 알립니다. 훅은 모델 없이 도는 파이썬입니다.",
+    "stack": "Python · Claude Code hooks · OSV",
+    "status": "Shipped",
+    "kind": "ok",
+    "url": "https://github.com/gnldnd11/haetae",
+    "flagship": true
+  },
+  {
     "slug": "harbormaster",
     "title": "Harbormaster",
     "line": "See running local servers by project name, not by port.",
@@ -130,9 +142,9 @@
   {
     "slug": "the-ggi",
     "title": "THE GGI",
-    "line": "A first-person voxel RPG where the axe does everything. Every asset is generated in code.",
+    "line": "A side-view voxel RPG where one axe does everything. All assets are built in code.",
     "tag": "복셀 3D 게임 · 2026.08 ~",
-    "desc": "나무도 광물도 전투도 전부 도끼로 하는 1인칭 액션 어드벤처. 형태는 복셀 배열을 코드로 생성하고, 외부 3D 에셋은 쓰지 않습니다.",
+    "desc": "나무도 광물도 전투도 전부 도끼 하나로 하는 옆 화면 액션 RPG. 형태는 복셀 배열을 코드로 생성하고, 외부 3D 에셋은 쓰지 않습니다.",
     "stack": "TypeScript · React Three Fiber · Three.js",
     "status": "Building",
     "kind": "accent",
