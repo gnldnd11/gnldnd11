@@ -34,8 +34,8 @@ THUMBS = {  # iop-as, saegim-works, nextcal, haetae 는 scripts/art/ 의 HTML �
     # 아래는 0to1 옆 프로젝트 폴더의 자료다
     "the-ggi": ("repo:scripts/captures/the-ggi-sanct.webp", 2, (820, 250, 2000, 1110), "cover"),  # 도감 키 아트 hero-sanct(지금 게임에서 찍은 도끼의 성역, 2560x1440). 12-07 첫날 판은 쓰지 않는다
     "room-planner": ("../../room-planner/docs/mockup-main.png", 2, (330, 190, 900, 607), "cover"),
-    # 아맞다약 홍보 그림(사용자가 준 것, 모노레포 assets/amajda-yak/brand/phone-schedule-promo.png). 옛 잠금화면 시안은 쓰지 않는다
-    "amajda-yak": ("repo:scripts/captures/amajda-yak-promo.jpg", 2, (65, 98, 1171, 1209), "contain"),
+    # 아맞다약 앱 실화면(시뮬레이터 「오늘」, 2026-12-23). 남은 시간 줄과 알약 사이 빈 세로 간격만 줄여 붙였다. 옛 시안·홍보 그림은 쓰지 않는다
+    "amajda-yak": ("repo:scripts/captures/amajda-yak-today.png", 2, None, "contain"),
 }
 
 
