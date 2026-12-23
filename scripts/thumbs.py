@@ -31,11 +31,11 @@ THUMBS = {  # iop-as, saegim-works, nextcal, haetae 는 scripts/art/ 의 HTML �
     "nararun": ("uploads/nararun-gwanghwamun.png", 3, None, "cover"),
     "txtfy": ("uploads/txtfy-assembled.png", 2, None, "contain"),
     "transparentfy": ("uploads/transparentfy-hero.png", 3, (0, 0, 1400, 662), "cover"),
-    # 아래 둘은 0to1 옆 프로젝트 폴더의 자료다
-    "the-ggi": ("../../the-ggi/docs/mockups/side-view/shots/final-extra/12-arrive-02s.png", 2, (300, 40, 1040, 580), "cover"),  # 옆 화면, 도끼의 성역
+    # 아래는 0to1 옆 프로젝트 폴더의 자료다
+    "the-ggi": ("repo:scripts/captures/the-ggi-sanct.webp", 2, (820, 250, 2000, 1110), "cover"),  # 도감 키 아트 hero-sanct(지금 게임에서 찍은 도끼의 성역, 2560x1440). 12-07 첫날 판은 쓰지 않는다
     "room-planner": ("../../room-planner/docs/mockup-main.png", 2, (330, 190, 900, 607), "cover"),
-    # 아맞다약 작업 사본(~/dev/yak-wt/main)의 시안. 잠금화면 라이브 액티비티 「지금」
-    "amajda-yak": ("../../../../yak-wt/main/screens/E_LockLA.png", 2, (452, 432, 808, 692), "cover"),
+    # 아맞다약 홍보 그림(사용자가 준 것, 모노레포 assets/amajda-yak/brand/phone-schedule-promo.png). 옛 잠금화면 시안은 쓰지 않는다
+    "amajda-yak": ("repo:scripts/captures/amajda-yak-promo.jpg", 2, (65, 98, 1171, 1209), "contain"),
 }
 
 
