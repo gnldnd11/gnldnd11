@@ -1,6 +1,6 @@
 <!-- scripts/bento.mjs 가 만든다. 직접 고치지 말고 scripts/projects.json 을 고친다. -->
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/intro-dark.svg" /><img src="assets/bento/intro-light.svg" width="66.67%" alt="Hwiwoong Kim: AI Engineer · LLM apps, RAG, agents and evals" /></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/stats-dark.svg" /><img src="assets/bento/stats-light.svg" width="33.33%" alt="21 projects" /></picture>
+<a href="https://0to1.saegim.studio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/intro-dark.svg" /><img src="assets/bento/intro-light.svg" width="66.67%" alt="kimhwiung: AI Engineer · LLM apps, RAG, agents and evals" /></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/stats-dark.svg" /><img src="assets/bento/stats-light.svg" width="33.33%" alt="21 projects" /></picture>
 </p>
 
 ### Featured
