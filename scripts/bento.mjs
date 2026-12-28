@@ -13,7 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = 'assets/bento';
 const PY = process.env.PYTHON || 'python';
 
-const PROFILE = { name: 'Hwiwoong Kim', handle: '@gnldnd11', role: 'AI Engineer · LLM apps, RAG, agents and evals' };
+const PROFILE = { name: 'kimhwiung', handle: '@gnldnd11', role: 'AI Engineer · LLM apps, RAG, agents and evals', url: 'https://0to1.saegim.studio' };
 
 // 한 줄 = 6칸. span 은 칸 수, h 는 그 줄 높이(px). 썸네일은 scripts/thumbs.py 가 칸 수에 맞춰 자른다.
 // 타일은 대표작만. { more } 는 나머지를 적은 순서대로 링크 한 줄로 쓴다. 어디에도 없는 프로젝트가 있으면 멈춘다
@@ -335,7 +335,8 @@ for (const row of ROWS) {
       prev[name].push(`<img src="${OUT}/${tile.id}-${name}.svg" style="width:${pct}">`);
     }
     const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="${OUT}/${tile.id}-dark.svg" /><img src="${OUT}/${tile.id}-light.svg" width="${pct}" alt="${esc(label)}" /></picture>`;
-    cells.push(p?.url ? `<a href="${esc(p.url)}">${img}</a>` : img);
+    const url = tile.id === 'intro' ? PROFILE.url : p?.url;
+    cells.push(url ? `<a href="${esc(url)}">${img}</a>` : img);
   }
   readmeRows.push(cells.join(''));
   preview.light.push(`<div class="row">${prev.light.join('')}</div>`);
