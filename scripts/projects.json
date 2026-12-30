@@ -51,17 +51,6 @@
     "url": "https://0to1.saegim.studio/projects/haetae/"
   },
   {
-    "slug": "harbormaster",
-    "title": "Harbormaster",
-    "line": "See running local servers by project name, not by port.",
-    "tag": "VS CODE · MARKETPLACE",
-    "desc": "떠 있는 로컬 서버를 포트 번호가 아니라 프로젝트 이름으로 보여 줍니다. 에이전트가 켜 놓고 간 dev 서버를 사흘 뒤에 lsof 로 찾는 일을 없앱니다.",
-    "stack": "JavaScript · VS Code API",
-    "status": "Shipped",
-    "kind": "ok",
-    "url": "https://marketplace.visualstudio.com/items?itemName=saegim.harbormaster"
-  },
-  {
     "slug": "saegim-eval",
     "title": "Saegim Eval",
     "line": "LLMs grade each other’s answers with no answer key.",

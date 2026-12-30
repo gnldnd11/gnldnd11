@@ -26,7 +26,7 @@ const ROWS = [
   { h: 336, tiles: [{ id: 'noon', span: 2 }, { id: 'amajda-yak', span: 2 }, { id: 'the-ggi', span: 2 }] },
   {
     more: 'More projects',
-    ids: ['iop-as', 'saegim-ai', 'saegim-works', 'saegim-eval', 'harbormaster', 'noon-desktop', '0to1', 'nextcal',
+    ids: ['iop-as', 'saegim-ai', 'saegim-works', 'saegim-eval', 'noon-desktop', '0to1', 'nextcal',
       'cms', 'room-planner', 'ur-bmt', 'transparentfy', 'nararun', 'txtfy', 'geoubom', 'power-scanner'],
   },
 ];
