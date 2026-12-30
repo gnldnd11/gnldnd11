@@ -1,6 +1,6 @@
 <!-- scripts/bento.mjs 가 만든다. 직접 고치지 말고 scripts/projects.json 을 고친다. -->
 <p>
-<a href="https://0to1.saegim.studio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/intro-dark.webp" /><img src="assets/bento/intro-light.webp" width="66.67%" alt="0to1: A blog on autopilot" /></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/stats-dark.webp" /><img src="assets/bento/stats-light.webp" width="33.33%" alt="21 projects" /></picture>
+<a href="https://0to1.saegim.studio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/intro-dark.webp" /><img src="assets/bento/intro-light.webp" width="66.67%" alt="0to1: A blog on autopilot" /></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bento/stats-dark.webp" /><img src="assets/bento/stats-light.webp" width="33.33%" alt="20 projects" /></picture>
 </p>
 
 ### Featured
@@ -12,7 +12,7 @@
 
 ### More projects
 
-[Gen-AI Admin Assistant](https://0to1.saegim.studio/projects/iop-as/) · [Saegim AI](https://github.com/gnldnd11/saegim-ai-backend) · [Saegim Works](https://0to1.saegim.studio/projects/saegim-works/) · [Saegim Eval](https://github.com/gnldnd11/saegim-eval) · [Harbormaster](https://marketplace.visualstudio.com/items?itemName=saegim.harbormaster) · [noon-desktop](https://0to1.saegim.studio/projects/noon-desktop/) · [0to1](https://0to1.saegim.studio) · [nextcal](https://0to1.saegim.studio/projects/nextcal/) · [Battery Cell Inspection HMI](https://0to1.saegim.studio/projects/cms/) · [Room Planner](https://interior.saegim.studio) · [Korean LLM Benchmark](https://0to1.saegim.studio/projects/ur-bmt/) · [TRANSPARENTFY](https://transparentfy.vercel.app) · [NaraRun](https://0to1.saegim.studio/projects/nararun/) · [txtfy](https://txtfy.vercel.app) · [Geoubom](https://0to1.saegim.studio/projects/geoubom/) · [Power Scanner](https://0to1.saegim.studio/projects/power-scanner/)
+[Gen-AI Admin Assistant](https://0to1.saegim.studio/projects/iop-as/) · [Saegim AI](https://github.com/gnldnd11/saegim-ai-backend) · [Saegim Works](https://0to1.saegim.studio/projects/saegim-works/) · [Saegim Eval](https://github.com/gnldnd11/saegim-eval) · [noon-desktop](https://0to1.saegim.studio/projects/noon-desktop/) · [0to1](https://0to1.saegim.studio) · [nextcal](https://0to1.saegim.studio/projects/nextcal/) · [Battery Cell Inspection HMI](https://0to1.saegim.studio/projects/cms/) · [Room Planner](https://interior.saegim.studio) · [Korean LLM Benchmark](https://0to1.saegim.studio/projects/ur-bmt/) · [TRANSPARENTFY](https://transparentfy.vercel.app) · [NaraRun](https://0to1.saegim.studio/projects/nararun/) · [txtfy](https://txtfy.vercel.app) · [Geoubom](https://0to1.saegim.studio/projects/geoubom/) · [Power Scanner](https://0to1.saegim.studio/projects/power-scanner/)
 
 <br />
 
