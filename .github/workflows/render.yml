@@ -26,8 +26,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: install font subsetter
-        run: pip install fonttools brotli
+      - name: install font subsetter and image encoder
+        run: pip install fonttools brotli pillow
 
       - name: render bento tiles and README
         run: node scripts/bento.mjs

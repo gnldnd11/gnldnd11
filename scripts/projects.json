@@ -42,14 +42,13 @@
   {
     "slug": "haetae",
     "title": "haetae",
-    "line": "Stops secrets, risky commands and made-up packages before the agent runs them.",
+    "line": "Stopped secrets, risky commands and made-up packages before the agent ran them.",
     "tag": "CLAUDE CODE PLUGIN · OPEN SOURCE",
     "desc": "AI 코딩 에이전트의 안전벨트. 비밀값·위험한 명령·지어낸 패키지를 실행 전에 막고, 세션을 열 때 쓰고 있는 의존성 버전의 알려진 취약점을 먼저 알립니다. 훅은 모델 없이 도는 파이썬입니다.",
     "stack": "Python · Claude Code hooks · OSV",
-    "status": "Shipped",
+    "status": "Ended",
     "kind": "ok",
-    "url": "https://github.com/gnldnd11/haetae",
-    "flagship": true
+    "url": "https://0to1.saegim.studio/projects/haetae/"
   },
   {
     "slug": "harbormaster",
