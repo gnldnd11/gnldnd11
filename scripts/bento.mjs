@@ -13,7 +13,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = 'assets/bento';
 const PY = process.env.PYTHON || 'python';
 
-const PROFILE = { name: 'kimhwiung', handle: '@gnldnd11', role: 'AI Engineer · LLM apps, RAG, agents and evals', url: 'https://0to1.saegim.studio' };
+// 맨 위 배너. 0to1 대문의 0to1 칸을 옮긴 것(문구 = content/door.json, 로봇 = BlogRobot.tsx, 로고 = 헤더 글꼴 JetBrains Mono Bold)
+const BANNER = { name: '0to1', line: '무인 블로그', url: 'https://0to1.saegim.studio', art: 'scripts/banner' };
 
 // 한 줄 = 6칸. span 은 칸 수, h 는 그 줄 높이(px). 썸네일은 scripts/thumbs.py 가 칸 수에 맞춰 자른다.
 // 타일은 대표작만. { more } 는 나머지를 적은 순서대로 링크 한 줄로 쓴다. 어디에도 없는 프로젝트가 있으면 멈춘다
@@ -142,17 +143,17 @@ function frame(c, inner, { pad = '0', gap = '0' } = {}) {
   return `<div style="position:relative;box-sizing:border-box;width:100%;height:100%;border-radius:18px;overflow:hidden;background:${c.bg};border:${c.border};padding:${pad};display:flex;flex-direction:column;gap:${gap};font-family:${esc(FAMILY)};color:${c.fg};word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased">${inner}</div>`;
 }
 
-// 소개 카드 오른쪽에 옅게 겹치는 해태 로고. 선 색은 currentColor 라 테마의 글자색을 따른다
-const LOGO = readFileSync(join(ROOT, 'scripts/haetae-logo.svg'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').trim();
+const bannerArt = (file) => readFileSync(join(ROOT, BANNER.art, file), 'utf8').replace(/<!--[\s\S]*?-->/g, '').trim();
 
-function introHtml(t) {
-  const c = t.base;
+// 대문과 같이 두 테마 모두 어두운 바탕이다. 테두리만 테마를 따른다
+function bannerHtml(t) {
+  const c = { bg: 'radial-gradient(130% 125% at 78% 112%, #256463, #0c1f23 58%, #05141a)', border: t.watch.border.replace('#000000', '#0C1F23'), fg: '#EEF2F8' };
   return frame(c, `
-<div style="position:absolute;right:-16px;top:-30px;width:230px;height:230px;opacity:0.12;color:${c.fg}">${LOGO}</div>
-<div style="position:relative;font-size:13px;color:${c.sub}">${T(PROFILE.handle)}</div>
+<div style="position:absolute;right:26px;bottom:0;width:172px;height:160px;overflow:hidden">${bannerArt('robot.svg')}</div>
 <div style="flex-grow:1"></div>
-<div style="position:relative;font-size:44px;font-weight:700;letter-spacing:-0.02em;line-height:1.2">${T(PROFILE.name, 700)}</div>
-<div style="position:relative;font-size:16px;color:${c.body}">${T(PROFILE.role)}</div>`, { pad: '24px 28px 24px', gap: '8px' });
+<div style="width:172px;height:55px">${bannerArt('wordmark.svg')}</div>
+<div style="font-size:25px;font-weight:700;letter-spacing:-0.012em;line-height:1.2">${T(BANNER.line, 700)}</div>
+<div style="flex-grow:1"></div>`, { pad: '0 32px', gap: '14px' });
 }
 
 function statsHtml(t) {
@@ -320,14 +321,14 @@ for (const row of ROWS) {
     const p = projects[tile.id];
     if (!p && tile.id !== 'intro' && tile.id !== 'stats') throw new Error(`projects.json 에 없는 slug: ${tile.id}`);
     used.add(tile.id);
-    const label = tile.id === 'intro' ? `${PROFILE.name}: ${PROFILE.role}`
+    const label = tile.id === 'intro' ? `${BANNER.name}: ${BANNER.line}`
       : tile.id === 'stats' ? `${Object.keys(projects).length} projects`
       : `${p.title} (${p.status}): ${p.line}`;
     const pct = ((tile.span / 6) * 100).toFixed(2) + '%';
     for (const name of ['light', 'dark']) {
       glyphs = { 400: '', 600: '', 700: '' };
       const t = THEMES[name];
-      const html = tile.id === 'intro' ? introHtml(t) : tile.id === 'stats' ? statsHtml(t) : projectHtml(t, p, tile.span);
+      const html = tile.id === 'intro' ? bannerHtml(t) : tile.id === 'stats' ? statsHtml(t) : projectHtml(t, p, tile.span);
       const s = svg(w, row.h, html, label);
       bytes += Buffer.byteLength(s);
       writeFileSync(join(ROOT, OUT, `${tile.id}-${name}.svg`), s);
@@ -335,7 +336,7 @@ for (const row of ROWS) {
       prev[name].push(`<img src="${OUT}/${tile.id}-${name}.svg" style="width:${pct}">`);
     }
     const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="${OUT}/${tile.id}-dark.svg" /><img src="${OUT}/${tile.id}-light.svg" width="${pct}" alt="${esc(label)}" /></picture>`;
-    const url = tile.id === 'intro' ? PROFILE.url : p?.url;
+    const url = tile.id === 'intro' ? BANNER.url : p?.url;
     cells.push(url ? `<a href="${esc(url)}">${img}</a>` : img);
   }
   readmeRows.push(cells.join(''));
